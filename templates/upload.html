@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sugarcane leaf disease checker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Sugarcane Leaf Disease Checker</h1>
+      <p class="subtitle">Upload a leaf photo — the model will predict the likely disease.</p>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash-list">
+          {% for m in messages %}
+            <div class="flash">{{ m }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <section class="card">
+      <form id="uploadForm" action="/predict" method="post" enctype="multipart/form-data" novalidate>
+        <div id="dropZone" class="drop-zone" onclick="document.getElementById('fileInput').click();">
+          <input id="fileInput" name="image" type="file" accept="image/*" hidden required>
+          <div class="drop-inner">
+            <div class="icon">📤</div>
+            <p id="dropText">
+              Drag & drop an image here, or
+              <button id="browseBtn" type="button" class="linkish" onclick="document.getElementById('fileInput').click();">browse</button>
+            </p>
+            <small class="hint">Supported: .jpg, .jpeg, .png</small>
+          </div>
+        </div>
+
+        <div id="preview" class="preview hidden" aria-hidden="true">
+          <img id="previewImg" alt="preview">
+          <div class="preview-meta">
+            <div id="filename" class="filename"></div>
+            <button id="removeBtn" type="button" class="btn small">Remove</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <!-- Submit as a normal form POST -->
+          <button id="submitBtn" class="btn primary" type="button" onclick="document.getElementById('uploadForm').submit();">Upload & Predict</button>
+
+          <div id="spinner" class="spinner hidden" aria-hidden="true" title="Uploading..."></div>
+        </div>
+      </form>
+
+      <footer class="card-footer">
+        <small>Model classes: Healthy • Mosaic • RedRot • Rust • Yellow</small>
+        <small class="disclaimer">This tool is for experimental/demo purposes and not a diagnosis.</small>
+      </footer>
+    </section>
+
+    <footer class="page-foot">
+      <small>Sugarcane -❤️</small>
+    </footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

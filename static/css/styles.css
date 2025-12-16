@@ -1,0 +1,47 @@
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#0ea5a4;
+  --accent-2:#06b6d4;
+  --primary:#0f172a;
+  --radius:12px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+}
+
+body{ margin:0; background:var(--bg); color:var(--primary); -webkit-font-smoothing:antialiased; }
+.container{ max-width:900px; margin:32px auto; padding:16px; }
+.header{ text-align:center; margin-bottom:14px; }
+.header h1{ margin:6px 0; font-weight:700; font-size:22px; }
+.subtitle{ color:var(--muted); margin-top:6px; }
+
+.card{ background:var(--card); border-radius:var(--radius); padding:18px; box-shadow:0 8px 24px rgba(15,23,42,0.06); }
+
+.drop-zone{ border:2px dashed rgba(15,23,42,0.06); border-radius:10px; padding:26px; display:flex; align-items:center; justify-content:center; cursor:pointer; background:rgba(14,165,164,0.02); }
+.drop-inner{ text-align:center; }
+.drop-inner .icon{ font-size:34px; }
+.linkish{ background:none; border:none; color:var(--accent); text-decoration:underline; cursor:pointer; padding:0; font-weight:600 }
+.hint{ color:var(--muted); display:block; margin-top:6px }
+
+.preview{ display:flex; gap:12px; align-items:center; margin-top:12px; }
+.preview.hidden{ display:none; }
+.preview img{ width:120px; height:120px; object-fit:cover; border-radius:10px; border:1px solid rgba(0,0,0,0.04) }
+.preview-meta{ flex:1; display:flex; justify-content:space-between; align-items:center }
+.filename{ color:var(--muted); font-weight:600 }
+
+.actions{ display:flex; align-items:center; gap:12px; margin-top:14px }
+.btn{ border:0; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600; background:#eef2f4; color:var(--primary); }
+.btn.primary{ background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:white; }
+.spinner{ width:24px; height:24px; border-radius:50%; border:3px solid rgba(0,0,0,0.06); border-top-color:var(--accent); animation:spin 1s linear infinite; display:inline-block; }
+.spinner.hidden{ display:none }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+.result-card{ display:flex; gap:20px; align-items:center; padding:18px }
+.result-image{ width:100%; height:200px; object-fit:cover; border-radius:12px; border:1px solid rgba(0,0,0,0.04) }
+.result-class{ font-size:22px; margin:6px 0 }
+.meter{ background:rgba(15,23,42,0.06); height:14px; border-radius:8px; overflow:hidden; }
+.meter-fill{ height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); transition:width .6s ease }
+.conf-text{ margin-top:6px; font-weight:600; color:var(--muted) }
+
+.flash-list{ margin:12px 0; }
+.flash{ background:#fff3cd; border-left:4px solid #ffdd57; padding:8px 12px; border-radius:8px; color:#6b4b00; margin-bottom:6px }
